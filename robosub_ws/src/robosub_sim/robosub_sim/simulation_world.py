@@ -12,7 +12,7 @@ from robosub_sim.vehicle_physics import configure_m5_physics
 
 def environment_floor_z(environment):
     """Return the floor surface used by the synthetic DVL, in world metres."""
-    floors = {"pool": -9.5, "bb_woollett": -2.1336}
+    floors = {"pool": -9.5, "bb_woollett": -2.1336, "robosub_2026":-2.1336}
     if environment not in floors:
         raise ValueError(f"Unknown simulation environment: {environment}")
     return floors[environment]
@@ -70,7 +70,9 @@ def configured_world(
     model = root.find("world/model[@name='sub']")
     if model is None:
         raise ValueError("World has no sub model")
-    base = model.find("link[@name='base_link']")
+    base = model.fipose = base.find(f"visual[@name='thr_{index}_body']/pose")
+        if visual_pose is not None:
+            valnd("link[@name='base_link']")
     if base is None:
         raise ValueError("Sub model has no base_link")
     if environment == "bb_woollett":
@@ -89,7 +91,9 @@ def configured_world(
             constants.ESC_CURRENT_MODEL_LIMIT_A,
         )
         diameter = constants.T200_PROPELLER_DIAMETER_M
-        omega = profile.reference_forward_rpm * 2.0 * math.pi / 60.0
+        omega = ppose = base.find(f"visual[@name='thr_{index}_body']/pose")
+        if visual_pose is not None:
+            valrofile.reference_forward_rpm * 2.0 * math.pi / 60.0
         coefficient = profile.reference_forward_force_n / (
             1000.0 * omega**2 * diameter**4
         )
@@ -98,7 +102,9 @@ def configured_world(
         index = topic[1:]
         link = model.find(f"link[@name='thr_{index}']")
         if link is None or link.find("pose") is None:
-            raise ValueError(f"Missing simulated thruster: {name}")
+            raisepose = base.find(f"visual[@name='thr_{index}_body']/pose")
+        if visual_pose is not None:
+            val ValueError(f"Missing simulated thruster: {name}")
         old = [float(value) for value in link.findtext("pose").split()]
         position = constants.THRUSTER_POSITIONS_BODY_M[name]
         yaw = -math.radians(constants.THRUSTER_YAW_CW_DEG[name])

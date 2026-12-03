@@ -12,6 +12,7 @@ from launch.actions import (
     OpaqueFunction,
     RegisterEventHandler,
     Shutdown,
+    AppendEnvironmentVariable,
 )
 from launch.event_handlers import OnProcessExit, OnShutdown
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -24,8 +25,14 @@ from robosub_sim.simulation_world import configured_world, environment_floor_z
 def start_world(context):
     package = Path(get_package_share_directory("robosub_sim"))
     environment = LaunchConfiguration("world").perform(context)
+
+    template = ("worlds/robosub_2026_pool.sdf"
+                if environment == "robosub20260"
+                else "worlds/pool.sdf")
+    
+    
     text = configured_world(
-        (package / "worlds/pool.sdf").read_text(),
+        (package / template).read_text(),
         package / "meshes",
         LaunchConfiguration("vehicle").perform(context),
         environment=environment,
@@ -116,7 +123,14 @@ def generate_launch_description():
         }.items(),
     )
     return LaunchDescription(
-        [
+        [   AppendEnvironmentVariable(
+            "GZ_SIM_RESOURCE_PATH", str(package, "worlds/bb_worlds")
+            ),
+             
+            AppendEnvironmentVariable(
+            "GZ_SIM_RESOURCE_PATH", str(package, "worlds/bb_worlds/models")
+            ),
+
             DeclareLaunchArgument(
                 "vehicle",
                 default_value=constants.DEFAULT_VEHICLE_PROFILE,
@@ -125,7 +139,7 @@ def generate_launch_description():
             DeclareLaunchArgument("manual_control", default_value="false"),
             DeclareLaunchArgument("max_power", default_value="1.0"),
             DeclareLaunchArgument(
-                "world", default_value="pool", choices=["pool", "bb_woollett"]
+                "world", default_value="robosub_2026", choices=["robosub_2026", "pool", "bb_woollett"]
             ),
             DeclareLaunchArgument(
                 "gui", default_value="true", choices=["true", "false"]

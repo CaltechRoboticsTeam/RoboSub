@@ -65,8 +65,8 @@ robosub_ws/src/robosub_vision/config/calibration/
 *.engine
 
 #Sim model/media files
-robosub_ws/src/robosub_sim/media/
-robosub_ws/src/robosub_sim/models/
+robosub_ws/src/robosub_sim/worlds/bb_worlds/media
+robosub_ws/src/robosub_sim/worlds/bb_worlds/models
 
 # Coverage and test output
 .cache/

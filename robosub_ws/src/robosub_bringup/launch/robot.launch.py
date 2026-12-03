@@ -322,8 +322,8 @@ def generate_launch_description():
             ),
             DeclareLaunchArgument(
                 "world",
-                default_value="pool",
-                choices=["pool", "bb_woollett"],
+                default_value="robosub_2026",
+                choices=["robosub_2026", "pool", "bb_woollett"],
                 description="Gazebo environment used in simulation mode",
             ),
             DeclareLaunchArgument(

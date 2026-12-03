@@ -3,6 +3,11 @@
 ROS 2 Humble control with Gazebo Harmonic simulation.
 [Deploy, drive and pull logs](../deploy/jetson/README.md).
 
+
+## World File Downloads
+
+Download files needed to run sim from `CRT/RoboSub 2026/Software` shared Google Drive.
+
 ## Simulation
 
 ```bash
