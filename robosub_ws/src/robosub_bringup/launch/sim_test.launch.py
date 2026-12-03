@@ -38,7 +38,7 @@ def start(context):
         PythonLaunchDescriptionSource(str(share / "launch/robot.launch.py")),
         launch_arguments={
             "mode": "sim",
-            "world": "bb_woollett",
+            "world": "robosub_2026",
             "vehicle": argument("vehicle"),
             "gui": argument("gui"),
             "mission": "true",

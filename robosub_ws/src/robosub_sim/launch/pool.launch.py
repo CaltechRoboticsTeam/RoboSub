@@ -27,7 +27,7 @@ def start_world(context):
     environment = LaunchConfiguration("world").perform(context)
 
     template = ("worlds/robosub_2026_pool.sdf"
-                if environment == "robosub20260"
+                if environment == "robosub_2026"
                 else "worlds/pool.sdf")
     
     
