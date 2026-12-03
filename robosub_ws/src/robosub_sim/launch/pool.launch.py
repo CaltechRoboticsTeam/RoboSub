@@ -124,11 +124,11 @@ def generate_launch_description():
     )
     return LaunchDescription(
         [   AppendEnvironmentVariable(
-            "GZ_SIM_RESOURCE_PATH", str(package, "worlds/bb_worlds")
+            "GZ_SIM_RESOURCE_PATH", str(package / "worlds/bb_worlds")
             ),
              
             AppendEnvironmentVariable(
-            "GZ_SIM_RESOURCE_PATH", str(package, "worlds/bb_worlds/models")
+            "GZ_SIM_RESOURCE_PATH", str(package / "worlds/bb_worlds/models")
             ),
 
             DeclareLaunchArgument(
