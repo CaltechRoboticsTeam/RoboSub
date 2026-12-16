@@ -1,0 +1,18 @@
+(version 1)
+(rule "JLCPCB - SMD Pad Clearance"
+    (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD' && A.Net != B.Net")
+    (constraint clearance (min 0.15mm))
+)
+(rule "JLCPCB - No Blind or Buried Vias"
+    (constraint disallow buried_via micro_via)
+)
+
+(rule "EE13 - Thermal Relief Dimensions"
+    (constraint thermal_relief_gap (min 0.5mm))
+    (constraint thermal_spoke_width (opt 0.5mm))
+)
+
+(rule "JLCPCB - Component Hole to Track Clearance"
+    (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type == 'Track'")
+    (constraint hole_clearance (min 0.35mm))
+)
